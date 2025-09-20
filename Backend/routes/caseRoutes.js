@@ -1,5 +1,7 @@
 import express from "express";
 import Case from "../models/Case.js";
+import nodemailer from "nodemailer";
+import cron from "node-cron";
 
 const router = express.Router();
 
@@ -123,6 +125,60 @@ router.delete("/:id", async (req, res) => {
   } catch (err) {
     console.error("❌ Error deleting case:", err);
     res.status(500).json({ message: "Server error", error: err.message });
+  }
+});
+
+
+
+// ------------------- CRON JOB FOR EMAIL REMINDERS -------------------
+
+// Configure mail transporter
+
+
+
+const transporter = nodemailer.createTransport({
+  service: "gmail", // you can change to Outlook/SMTP
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS, // App password for Gmail
+  },
+});
+
+// Run every day at 9:00 AM
+cron.schedule("0 9 * * *", async () => {
+  console.log("⏰ Running daily reminder job...");
+
+  try {
+    const now = new Date();
+    const tomorrowStart = new Date(now);
+    tomorrowStart.setDate(now.getDate() + 1);
+    tomorrowStart.setHours(0, 0, 0, 0);
+
+    const tomorrowEnd = new Date(tomorrowStart);
+    tomorrowEnd.setHours(23, 59, 59, 999);
+
+    // 🔎 Find cases with hearing tomorrow
+    const cases = await Case.find({
+      "clientDetails.hearingDate": { $gte: tomorrowStart, $lte: tomorrowEnd },
+    });
+
+    for (let c of cases) {
+      if (c.clientDetails?.email) {
+        await transporter.sendMail({
+          from: `"Case Manager" <${process.env.EMAIL_USER}>`,
+          to: c.clientDetails.email,
+          subject: "Court Hearing Reminder",
+          html: `<p>Hello <b>${c.clientDetails.name || "Client"}</b>,</p>
+                 <p>This is a reminder that your case <b>#${c.caseNumber}</b> has a hearing scheduled on 
+                 <b>${new Date(c.clientDetails.hearingDate).toLocaleString()}</b>.</p>
+                 <p>Please prepare accordingly.</p>
+                 <p>– Case Manager</p>`,
+        });
+        console.log(`✅ Reminder sent to ${c.clientDetails.email}`);
+      }
+    }
+  } catch (err) {
+    console.error("❌ Error sending reminders:", err);
   }
 });
 

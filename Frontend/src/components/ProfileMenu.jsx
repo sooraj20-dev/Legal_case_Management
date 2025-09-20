@@ -1,7 +1,23 @@
 import React, { useState, useRef, useEffect } from "react";
-import { LogOut, Settings, User, HelpCircle, Moon, Sun } from "lucide-react";
+import { LogOut, Settings, User, HelpCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-scroll";
+
+// Utility: get initials from full name or username
+const getInitials = (name = "User") => {
+  if (!name) return "U";
+
+  const parts = name.trim().split(" ").filter(Boolean);
+
+  if (parts.length === 1) {
+    // If only one name, take first 2 letters
+    return parts[0].substring(0, 2).toUpperCase();
+  }
+
+  // If multiple names, take first letter of first & last
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+};
+
 
 const ProfileMenu = ({ user }) => {
   const [open, setOpen] = useState(false);
@@ -38,25 +54,34 @@ const ProfileMenu = ({ user }) => {
     }
   }, [darkMode]);
 
-  const avatarUrl = user?.profileImage
-    ? user.profileImage
-    : `https://ui-avatars.com/api/?name=${encodeURIComponent(
-        user?.name || user?.email
-      )}`;
+  const initials = getInitials(user?.fullName || user?.username || user?.name);
 
   return (
     <div className="relative" ref={menuRef}>
-      <img
-        src={avatarUrl}
-        alt="Profile"
-        className="w-10 h-10 rounded-full border-2 border-blue-500 cursor-pointer hover:scale-105 transition"
+      {/* Avatar (image if available, otherwise initials) */}
+      {user?.profileImage ? (
+        <img
+          src={user.profileImage}
+          alt="Profile"
+          className="w-10 h-10 rounded-full border-2 border-blue-500 cursor-pointer hover:scale-105 transition"
+          onClick={() => setOpen(!open)}
+        />
+      ) : (
+      <div
+        className="w-10 h-10 flex items-center justify-center font-bold text-white bg-blue-600 rounded-full cursor-pointer"
         onClick={() => setOpen(!open)}
-      />
+      >
+        {getInitials(user?.fullName || user?.username || user?.name)}
+      </div>
+
+      )}
+
+      {/* Dropdown */}
       {open && (
-        <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-gray-800 shadow-lg rounded-xl p-3 animate-fadeIn">
+        <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-gray-800 shadow-lg rounded-xl p-3 animate-fadeIn z-50">
           <div className="px-3 py-2 border-b dark:border-gray-700">
             <p className="font-semibold text-gray-900 dark:text-gray-100">
-              {user?.name || "User"}
+              {user?.fullName || user?.username || "User"}
             </p>
             <p className="text-sm text-gray-500 dark:text-gray-400">
               {user?.email}

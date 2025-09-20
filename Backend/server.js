@@ -9,6 +9,7 @@ import helmet from "helmet";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import caseRoutes from "./routes/caseRoutes.js";
+import "./utils/emailSender.js";
 
 dotenv.config();
 

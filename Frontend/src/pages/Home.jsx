@@ -16,6 +16,8 @@ import {
   FaUser,
   FaCalendar,
   FaBell,
+  FaBars,
+  FaTimes,
 } from "react-icons/fa";
 
 export default function HomePage() {
@@ -26,7 +28,8 @@ export default function HomePage() {
   const [currentTime, setCurrentTime] = useState(new Date());
   const [user, setUser] = useState(null);
   const [navbarScrolled, setNavbarScrolled] = useState(false);
-  const [unreadNotifications, setUnreadNotifications] = useState(0); // Dynamic notification count
+  const [unreadNotifications, setUnreadNotifications] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
 
   // Load dark mode from localStorage
@@ -109,6 +112,7 @@ export default function HomePage() {
     localStorage.removeItem("user");
     sessionStorage.clear();
     window.location.href = "/login";
+    setMobileMenuOpen(false);
   };
 
   const formatTime = (date) => {
@@ -127,6 +131,10 @@ export default function HomePage() {
     });
   };
 
+  const toggleMobileMenu = () => {
+    setMobileMenuOpen(!mobileMenuOpen);
+  };
+
   return (
     <div
       className={`${
@@ -141,50 +149,50 @@ export default function HomePage() {
           navbarScrolled 
             ? `${darkMode 
                 ? "bg-gray-900/95 backdrop-blur-xl border-gray-700/50 shadow-2xl" 
-                : "bg-white/95 backdrop-blur-xl border-gray-200/50 shadow-2xl"} py-3`
+                : "bg-white/95 backdrop-blur-xl border-gray-200/50 shadow-2xl"} py-2 sm:py-3`
             : `${darkMode
                 ? "bg-gray-800/90 backdrop-blur-lg border-gray-700"
-                : "bg-white/90 backdrop-blur-lg border-gray-200"} py-4`
+                : "bg-white/90 backdrop-blur-lg border-gray-200"} py-3 sm:py-4`
         } border-b`}
       >
-        <div className="container mx-auto px-6">
+        <div className="container mx-auto px-4 sm:px-6">
           <div className="flex justify-between items-center">
             {/* Logo & Brand */}
-            <div className="flex items-center gap-6">
-              <div className="flex items-center gap-4 group cursor-pointer" onClick={() => navigate('/')}>
+            <div className="flex items-center gap-3 sm:gap-6">
+              <div className="flex items-center gap-2 sm:gap-4 group cursor-pointer" onClick={() => navigate('/')}>
                 <div className="relative">
-                  <div className={`text-3xl transition-transform duration-300 group-hover:scale-110 ${
+                  <div className={`text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-110 ${
                     navbarScrolled ? 'animate-pulse' : 'animate-bounce'
                   }`}>⚖️</div>
-                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full animate-ping"></div>
-                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full"></div>
+                  <div className="absolute -top-1 -right-1 w-2 h-2 sm:w-3 sm:h-3 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full animate-ping"></div>
+                  <div className="absolute -top-1 -right-1 w-2 h-2 sm:w-3 sm:h-3 bg-green-500 rounded-full"></div>
                 </div>
-                <div className="hidden sm:block">
-                  <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-500 via-indigo-600 to-purple-600 bg-clip-text text-transparent group-hover:from-purple-500 group-hover:to-blue-500 transition-all duration-300">
+                <div className="hidden xs:block">
+                  <h1 className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-blue-500 via-indigo-600 to-purple-600 bg-clip-text text-transparent group-hover:from-purple-500 group-hover:to-blue-500 transition-all duration-300">
                     CaseManager
                   </h1>
-                  <p className="text-xs text-gray-500 group-hover:text-indigo-500 transition-colors">
+                  <p className="text-xs text-gray-500 group-hover:text-indigo-500 transition-colors hidden sm:block">
                     Legal Case Management System
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Right Side Controls */}
-            <div className="flex items-center gap-6">
+            {/* Desktop Right Side Controls */}
+            <div className="hidden lg:flex items-center gap-4 xl:gap-6">
               {/* Enhanced Time & Date Display */}
-              <div className={`flex flex-col items-end px-6 py-3 rounded-2xl transition-all duration-300 ${
+              <div className={`flex flex-col items-end px-4 xl:px-6 py-2 xl:py-3 rounded-2xl transition-all duration-300 ${
                 darkMode ? 'bg-gray-800/70 hover:bg-gray-800/90 border border-gray-700/50' : 'bg-white/80 hover:bg-white/100 border border-gray-200/50'
               } cursor-pointer group shadow-lg hover:shadow-xl backdrop-blur-lg`}>
-                <div className="flex items-center gap-3">
-                  <div className={`p-2 rounded-full ${darkMode ? 'bg-blue-500/20' : 'bg-blue-500/10'}`}>
-                    <FaClock className="text-blue-500 animate-pulse text-lg" />
+                <div className="flex items-center gap-2 xl:gap-3">
+                  <div className={`p-1.5 xl:p-2 rounded-full ${darkMode ? 'bg-blue-500/20' : 'bg-blue-500/10'}`}>
+                    <FaClock className="text-blue-500 animate-pulse text-sm xl:text-lg" />
                   </div>
                   <div className="text-right">
-                    <div className="font-mono text-xl font-bold group-hover:text-blue-500 transition-colors">
+                    <div className="font-mono text-lg xl:text-xl font-bold group-hover:text-blue-500 transition-colors">
                       {formatTime(currentTime)}
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-gray-500">
+                    <div className="flex items-center gap-2 text-xs xl:text-sm text-gray-500">
                       <FaCalendar className="text-xs" />
                       <span>{formatDate(currentTime)}</span>
                     </div>
@@ -195,16 +203,16 @@ export default function HomePage() {
               {/* Enhanced Notification Button */}
               <button
                 onClick={() => navigate("/notifications")}
-                className={`relative p-4 rounded-2xl transition-all duration-300 group overflow-hidden ${
+                className={`relative p-3 xl:p-4 rounded-2xl transition-all duration-300 group overflow-hidden ${
                   darkMode
                     ? "bg-gradient-to-br from-indigo-500/20 to-purple-500/20 text-indigo-400 hover:from-indigo-500/30 hover:to-purple-500/30 shadow-lg shadow-indigo-500/20 border border-indigo-500/30"
                     : "bg-gradient-to-br from-blue-500/20 to-indigo-500/20 text-blue-600 hover:from-blue-500/30 hover:to-indigo-500/30 shadow-lg shadow-blue-500/20 border border-blue-500/30"
                 } hover:scale-110 hover:-translate-y-1`}
               >
                 <div className="relative z-10">
-                  <FaBell className="text-xl group-hover:animate-pulse" />
+                  <FaBell className="text-lg xl:text-xl group-hover:animate-pulse" />
                   {unreadNotifications > 0 && (
-                    <div className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center animate-bounce">
+                    <div className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-4 h-4 xl:w-5 xl:h-5 flex items-center justify-center animate-bounce">
                       {unreadNotifications > 9 ? '9+' : unreadNotifications}
                     </div>
                   )}
@@ -223,10 +231,8 @@ export default function HomePage() {
                     {/* Animated ring around profile */}
                     <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-full opacity-75 group-hover:opacity-100 animate-pulse"></div>
                     <div className={`relative ${darkMode ? 'bg-gray-800' : 'bg-white'} rounded-full p-1`}>
-                      <ProfileMenu user={user} setUser={setUser} darkMode={darkMode} />
+                      <ProfileMenu user={user} />
                     </div>
-                    {/* Status indicator */}
-                    <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-white dark:border-gray-800 rounded-full animate-pulse"></div>
                   </div>
                 </div>
               </div>
@@ -234,48 +240,152 @@ export default function HomePage() {
               {/* Enhanced Logout Button */}
               <button
                 onClick={handleLogout}
-                className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-medium transition-all duration-300 group relative overflow-hidden backdrop-blur-lg ${
+                className={`flex items-center gap-2 xl:gap-3 px-4 xl:px-6 py-2 xl:py-3 rounded-2xl font-medium transition-all duration-300 group relative overflow-hidden backdrop-blur-lg ${
                   darkMode
                     ? "text-red-400 hover:text-white hover:bg-gradient-to-r hover:from-red-600 hover:to-red-700 hover:shadow-lg hover:shadow-red-500/25 border border-red-500/30"
                     : "text-red-500 hover:text-white hover:bg-gradient-to-r hover:from-red-500 hover:to-red-600 hover:shadow-lg hover:shadow-red-500/25 border border-red-500/30"
                 } hover:scale-105 hover:-translate-y-1`}
               >
-                <FaSignOutAlt className="group-hover:translate-x-1 group-hover:rotate-12 transition-all duration-300 text-lg" />
-                <span className="hidden sm:inline font-semibold">Logout</span>
+                <FaSignOutAlt className="group-hover:translate-x-1 group-hover:rotate-12 transition-all duration-300 text-base xl:text-lg" />
+                <span className="hidden xl:inline font-semibold">Logout</span>
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
               </button>
             </div>
+
+            {/* Mobile Controls */}
+            <div className="flex lg:hidden items-center gap-3">
+              {/* Mobile Notification Button */}
+              <button
+                onClick={() => navigate("/notifications")}
+                className={`relative p-2 rounded-xl transition-all duration-300 ${
+                  darkMode
+                    ? "bg-indigo-500/20 text-indigo-400 border border-indigo-500/30"
+                    : "bg-blue-500/20 text-blue-600 border border-blue-500/30"
+                }`}
+              >
+                <FaBell className="text-lg" />
+                {unreadNotifications > 0 && (
+                  <div className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-4 h-4 flex items-center justify-center">
+                    {unreadNotifications > 9 ? '9+' : unreadNotifications}
+                  </div>
+                )}
+              </button>
+
+              {/* Mobile Menu Toggle */}
+              <button
+                onClick={toggleMobileMenu}
+                className={`p-2 rounded-xl transition-all duration-300 ${
+                  darkMode
+                    ? "bg-gray-700 text-gray-300 hover:bg-gray-600"
+                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                }`}
+              >
+                {mobileMenuOpen ? <FaTimes className="text-lg" /> : <FaBars className="text-lg" />}
+              </button>
+            </div>
           </div>
+
+          {/* Enhanced Mobile Menu */}
+          {mobileMenuOpen && (
+            <div className={`lg:hidden mt-4 rounded-2xl transition-all duration-300 backdrop-blur-xl border overflow-hidden ${
+              darkMode ? 'bg-gray-800/95 border-gray-700' : 'bg-white/95 border-gray-200'
+            } shadow-2xl animate-slideDown`}>
+              
+              {/* Mobile Profile Section - Using ProfileMenu Component */}
+              <div className={`p-4 border-b ${
+                darkMode ? 'border-gray-700/50 bg-gray-800/50' : 'border-gray-200/50 bg-gray-50/50'
+              }`}>
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="font-bold text-lg">Profile</h3>
+                  <div className="transform scale-125">
+                    <ProfileMenu user={user} />
+                  </div>
+                </div>
+              </div>
+
+              {/* Mobile Time Display */}
+              <div className={`p-4 border-b ${
+                darkMode ? 'border-gray-700/50' : 'border-gray-200/50'
+              }`}>
+                <div className={`flex items-center justify-between p-3 rounded-xl transition-all duration-300 ${
+                  darkMode ? 'bg-gray-700/50 hover:bg-gray-700/70' : 'bg-gray-100/50 hover:bg-gray-100/70'
+                }`}>
+                  <div className="flex items-center gap-3">
+                    <div className={`p-2 rounded-full ${darkMode ? 'bg-blue-500/20' : 'bg-blue-500/10'}`}>
+                      <FaClock className="text-blue-500 text-lg" />
+                    </div>
+                    <div>
+                      <div className="font-mono font-bold text-lg">{formatTime(currentTime)}</div>
+                      <div className="text-sm text-gray-500 flex items-center gap-2">
+                        <FaCalendar className="text-xs" />
+                        <span>{formatDate(currentTime)}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Mobile Theme Toggle */}
+              <div className={`p-4 border-t ${
+                darkMode ? 'border-gray-700/50' : 'border-gray-200/50'
+              }`}>
+                <button
+                  onClick={toggleDarkMode}
+                  className={`w-full flex items-center gap-3 p-3 rounded-xl transition-all duration-300 group ${
+                    darkMode ? 'bg-gray-700/50 hover:bg-gray-700/70' : 'bg-gray-100/50 hover:bg-gray-100/70'
+                  }`}
+                >
+                  <div className="p-2 rounded-lg bg-yellow-500/20">
+                    {darkMode ? 
+                      <FaSun className="text-yellow-500 text-lg" /> : 
+                      <FaMoon className="text-blue-500 text-lg" />
+                    }
+                  </div>
+                  <div className="flex-1 text-left">
+                    <div className="font-medium">{darkMode ? 'Light Mode' : 'Dark Mode'}</div>
+                    <div className="text-sm opacity-70">Switch theme</div>
+                  </div>
+                </button>
+              </div>
+
+              {/* Mobile Close Hint */}
+              <div className={`p-3 text-center ${
+                darkMode ? 'bg-gray-800/30' : 'bg-gray-50/30'
+              }`}>
+                <p className="text-xs opacity-50">Tap outside or press ✕ to close</p>
+              </div>
+            </div>
+          )}
         </div>
       </header>
 
       {/* Spacer for fixed header */}
-      <div className="h-24"></div>
+      <div className="h-20 sm:h-24"></div>
 
       {/* Enhanced Welcome Banner with Court Animation */}
-      <section className="px-6 py-16 text-center relative z-10 overflow-hidden">
+      <section className="px-4 sm:px-6 py-8 sm:py-16 text-center relative z-10 overflow-hidden">
         {/* Soft Background Animation */}
         <div className="absolute inset-0 z-0 opacity-10">
-          <div className="absolute top-12 left-12 text-6xl animate-bounce-slow">⚖️</div>
-          <div className="absolute bottom-16 right-16 text-5xl animate-float">🏛️</div>
+          <div className="absolute top-12 left-12 text-4xl sm:text-6xl animate-bounce-slow">⚖️</div>
+          <div className="absolute bottom-16 right-16 text-3xl sm:text-5xl animate-float">🏛️</div>
         </div>
 
         <div className="relative z-10">
           <div
-            className={`relative rounded-3xl p-10 shadow-xl backdrop-blur-lg border transition-all duration-500 ${
+            className={`relative rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-xl backdrop-blur-lg border transition-all duration-500 ${
               darkMode
                 ? "bg-gradient-to-br from-gray-900/80 via-indigo-900/50 to-purple-900/60 border-gray-700/50 text-white"
                 : "bg-gradient-to-br from-white/90 via-blue-50/80 to-indigo-100/70 border-blue-200/50 text-gray-900"
             }`}
           >
             {/* Gavel + Title */}
-            <div className="flex flex-col items-center mb-8">
-              <div className="relative mb-4">
-                <div className="text-6xl animate-gavel-swing">🔨</div>
-                <div className="absolute -bottom-2 -right-3 text-2xl animate-pulse">⚖️</div>
+            <div className="flex flex-col items-center mb-6 sm:mb-8">
+              <div className="relative mb-3 sm:mb-4">
+                <div className="text-4xl sm:text-6xl animate-gavel-swing">🔨</div>
+                <div className="absolute -bottom-1 sm:-bottom-2 -right-2 sm:-right-3 text-lg sm:text-2xl animate-pulse">⚖️</div>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+              <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold leading-tight">
                 <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
                   Justice In Session
                 </span>
@@ -283,33 +393,33 @@ export default function HomePage() {
             </div>
 
             {/* Welcome Text */}
-            <div className="text-lg sm:text-xl mb-3 animate-fade-in-up">
-              Welcome Back, {user?.name || "Counselor"} 👨‍⚖️
+            <div className="text-base sm:text-lg lg:text-xl mb-2 sm:mb-3 animate-fade-in-up">
+              Welcome Back, {user?.fullName || user?.name || "Counselor"} 👨‍⚖️
             </div>
-            <p className="text-base sm:text-lg opacity-90 animate-fade-in-up delay-200 max-w-xl mx-auto leading-relaxed">
+            <p className="text-sm sm:text-base lg:text-lg opacity-90 animate-fade-in-up delay-200 max-w-xl mx-auto leading-relaxed">
               Your legal command center is ready. Manage cases with precision and modern efficiency.
             </p>
 
             {/* Quote */}
             <div
-              className={`mt-8 p-4 rounded-lg italic text-base sm:text-lg animate-fade-in-up delay-500 ${
+              className={`mt-6 sm:mt-8 p-3 sm:p-4 rounded-lg italic text-sm sm:text-base lg:text-lg animate-fade-in-up delay-500 ${
                 darkMode
                   ? "bg-gray-800/50 border border-gray-600/30"
                   : "bg-white/70 border border-blue-200/50"
               }`}
             >
-              <span className="text-blue-500 text-xl">"</span>
+              <span className="text-blue-500 text-lg sm:text-xl">"</span>
               Justice delayed is justice denied
-              <span className="text-blue-500 text-xl">"</span>
+              <span className="text-blue-500 text-lg sm:text-xl">"</span>
               <div className="text-xs mt-2 opacity-70">- William E. Gladstone</div>
             </div>
 
             {/* Status Dots */}
-            <div className="flex justify-center mt-8 gap-2">
+            <div className="flex justify-center mt-6 sm:mt-8 gap-2">
               {[...Array(3)].map((_, i) => (
                 <div
                   key={i}
-                  className="w-3 h-3 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full animate-pulse"
+                  className="w-2 h-2 sm:w-3 sm:h-3 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full animate-pulse"
                   style={{ animationDelay: `${i * 0.3}s` }}
                 ></div>
               ))}
@@ -319,7 +429,7 @@ export default function HomePage() {
       </section>
 
       {/* Quick Actions */}
-      <section className="px-8 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+      <section className="px-4 sm:px-8 py-6 sm:py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 relative z-10">
         <ActionCard
           icon={<FaPlus />}
           title="Add Case"
@@ -351,28 +461,40 @@ export default function HomePage() {
           setHoveredCard={setHoveredCard}
           badge={unreadNotifications}
         />
-
+        <ActionCard
+          icon={<FaCog />}
+          title="Settings"
+          desc="Configure your preferences"
+          onClick={() => navigate("/settings")}
+          darkMode={darkMode}
+          index={3}
+          hoveredCard={hoveredCard}
+          setHoveredCard={setHoveredCard}
+        />
       </section>
 
       {/* Recent Activity */}
       <section
-        className={`mx-8 mb-10 p-8 rounded-3xl shadow-2xl backdrop-blur-lg border transition-all duration-300 relative z-10 ${
+        className={`mx-4 sm:mx-8 mb-6 sm:mb-10 p-4 sm:p-8 rounded-2xl sm:rounded-3xl shadow-2xl backdrop-blur-lg border transition-all duration-300 relative z-10 ${
           darkMode 
             ? "bg-gray-800/50 border-gray-700 hover:bg-gray-800/70" 
             : "bg-white/70 border-gray-200 hover:bg-white/90"
         }`}
       >
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-600 rounded-full"></div>
-          <h3 className="font-bold text-2xl">Recent Cases</h3>
+        <div className="flex items-center gap-3 mb-4 sm:mb-6">
+          <div className="w-1 h-6 sm:h-8 bg-gradient-to-b from-indigo-500 to-purple-600 rounded-full"></div>
+          <h3 className="font-bold text-xl sm:text-2xl">Recent Cases</h3>
         </div>
 
         {loading ? (
-          <p className="text-center text-gray-400">Loading Cases</p>
+          <div className="text-center py-8">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-500 mx-auto"></div>
+            <p className="text-gray-400 mt-2">Loading Cases...</p>
+          </div>
         ) : cases.length > 0 ? (
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {cases
-              .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)) // latest updates first
+              .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
               .slice(0, 5)
               .map((c, i) => (
                 <ActivityItem
@@ -383,11 +505,17 @@ export default function HomePage() {
               ))}
           </div>
         ) : (
-          <div className="text-center py-6">
+          <div className="text-center py-8">
+            <div className="text-4xl sm:text-6xl opacity-20 mb-4">📁</div>
             <p className="text-gray-500">No recent activity found</p>
+            <button 
+              onClick={() => navigate("/add-case")}
+              className="mt-4 px-6 py-2 bg-indigo-500 text-white rounded-lg hover:bg-indigo-600 transition-colors"
+            >
+              Create Your First Case
+            </button>
           </div>
         )}
-        
       </section>
 
       <HelpSupportFooter darkMode={darkMode} />
@@ -422,58 +550,46 @@ export default function HomePage() {
           100% { opacity: 1; transform: translateY(0); }
         }
         
-        @keyframes pillar-rise {
-          0% { height: 0; opacity: 0; }
-          100% { height: 80px; opacity: 0.3; }
+        @keyframes bounce-slow {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-10px); }
         }
         
-        @keyframes pillar-rise-delayed {
-          0% { height: 0; opacity: 0; }
-          100% { height: 80px; opacity: 0.3; }
-        }
-        
-        @keyframes sparkle {
-          0%, 100% { opacity: 0; transform: scale(0.8); }
-          50% { opacity: 1; transform: scale(1.2); }
-        }
-        
-        @keyframes sparkle-delayed {
-          0%, 100% { opacity: 0; transform: scale(0.8); }
-          50% { opacity: 1; transform: scale(1.2); }
-        }
-        
-        @keyframes float-document {
+        @keyframes float {
           0%, 100% { transform: translateY(0) rotate(0deg); }
-          50% { transform: translateY(-10px) rotate(5deg); }
+          50% { transform: translateY(-15px) rotate(5deg); }
         }
         
-        @keyframes float-document-delayed {
-          0%, 100% { transform: translateY(0) rotate(0deg); }
-          50% { transform: translateY(-8px) rotate(-3deg); }
+        @keyframes slideDown {
+          0% { opacity: 0; transform: translateY(-10px); }
+          100% { opacity: 1; transform: translateY(0); }
         }
         
-        @keyframes success-pulse {
-          0%, 100% { transform: scale(1); opacity: 1; }
-          50% { transform: scale(1.2); opacity: 0.7; }
-        }
-        
-        .animate-courthouse-entrance { animation: courthouse-entrance 2s ease-out; }
-        .animate-gavel-strike { animation: gavel-strike 2s ease-in-out infinite; }
-        .animate-justice-scale { animation: justice-scale 3s ease-in-out infinite; }
-        .animate-court-title { animation: court-title 1s ease-out; }
+        .animate-gavel-swing { animation: gavel-strike 2s ease-in-out infinite; }
+        .animate-bounce-slow { animation: bounce-slow 3s ease-in-out infinite; }
+        .animate-float { animation: float 4s ease-in-out infinite; }
         .animate-fade-in-up { animation: fade-in-up 0.8s ease-out forwards; }
-        .animate-pillar-rise { animation: pillar-rise 1.5s ease-out; }
-        .animate-pillar-rise-delayed { animation: pillar-rise-delayed 1.5s ease-out 0.3s; }
-        .animate-sparkle { animation: sparkle 2s ease-in-out infinite; }
-        .animate-sparkle-delayed { animation: sparkle-delayed 2s ease-in-out infinite 0.5s; }
-        .animate-float-document { animation: float-document 4s ease-in-out infinite; }
-        .animate-float-document-delayed { animation: float-document-delayed 4s ease-in-out infinite 1s; }
-        .animate-success-pulse { animation: success-pulse 2s ease-in-out infinite; }
+        .animate-slideDown { animation: slideDown 0.3s ease-out forwards; }
         
         .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
         .delay-300 { animation-delay: 0.3s; }
         .delay-500 { animation-delay: 0.5s; }
-        .delay-700 { animation-delay: 0.7s; }
+        
+        /* Custom responsive breakpoint */
+        @media (min-width: 375px) {
+          .xs\:block {
+            display: block;
+          }
+        }
+        
+        /* Mobile-specific improvements */
+        @media (max-width: 640px) {
+          .container {
+            padding-left: 1rem;
+            padding-right: 1rem;
+          }
+        }
       `}</style>
     </div>
   );
@@ -489,31 +605,31 @@ function ActionCard({ icon, title, desc, onClick, darkMode, index, hoveredCard, 
       onClick={onClick}
       onMouseEnter={() => setHoveredCard(index)}
       onMouseLeave={() => setHoveredCard(null)}
-      className={`cursor-pointer p-8 rounded-3xl shadow-xl backdrop-blur-lg border transition-all duration-500 transform group relative ${
+      className={`cursor-pointer p-4 sm:p-8 rounded-2xl sm:rounded-3xl shadow-xl backdrop-blur-lg border transition-all duration-500 transform group relative ${
         darkMode 
           ? "bg-gray-800/50 border-gray-700 hover:bg-gray-800/70" 
           : "bg-white/70 border-gray-200 hover:bg-white/90"
-      } ${isHovered ? 'scale-105 -translate-y-2' : 'hover:scale-105 hover:-translate-y-2'}`}
+      } ${isHovered ? 'scale-105 -translate-y-2' : 'hover:scale-105 hover:-translate-y-2'} active:scale-95`}
       style={{
         animationDelay: `${index * 0.1}s`,
       }}
     >
       <div className="flex flex-col items-center text-center relative">
-        <div className={`text-${color}-500 text-4xl mb-4 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12 relative`}>
+        <div className={`text-${color}-500 text-3xl sm:text-4xl mb-3 sm:mb-4 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12 relative`}>
           {icon}
           {badge && badge > 0 && (
-            <div className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center animate-bounce">
+            <div className="absolute -top-1 sm:-top-2 -right-1 sm:-right-2 bg-red-500 text-white text-xs font-bold rounded-full w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center animate-bounce">
               {badge > 9 ? '9+' : badge}
             </div>
           )}
         </div>
-        <h4 className="font-bold text-xl mb-2 group-hover:text-blue-500 transition-colors">
+        <h4 className="font-bold text-lg sm:text-xl mb-2 group-hover:text-blue-500 transition-colors">
           {title}
         </h4>
-        <p className="text-sm opacity-70 group-hover:opacity-100 transition-opacity">
+        <p className="text-sm opacity-70 group-hover:opacity-100 transition-opacity px-2">
           {desc}
         </p>
-        <FaChevronRight className={`mt-4 transition-all duration-300 ${
+        <FaChevronRight className={`mt-3 sm:mt-4 transition-all duration-300 ${
           isHovered ? 'translate-x-2 opacity-100' : 'opacity-0'
         }`} />
       </div>
@@ -528,34 +644,34 @@ function CaseCard({ case: c, darkMode, index }) {
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`p-6 border rounded-2xl transition-all duration-300 cursor-pointer group ${
+      className={`p-4 sm:p-6 border rounded-xl sm:rounded-2xl transition-all duration-300 cursor-pointer group ${
         darkMode 
           ? "border-gray-600 hover:border-gray-500 hover:bg-gray-700/50" 
           : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
-      } ${isHovered ? 'transform scale-102 shadow-lg' : ''}`}
+      } ${isHovered ? 'transform scale-102 shadow-lg' : ''} active:scale-98`}
       style={{
         animationDelay: `${index * 0.1}s`,
       }}
     >
       <div className="flex justify-between items-center">
-        <div className="flex items-center gap-4">
-          <div className={`w-12 h-12 rounded-full flex items-center justify-center text-white font-bold ${
+        <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+          <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0 ${
             ['bg-blue-500', 'bg-green-500', 'bg-purple-500'][index % 3]
           }`}>
             {c.caseTitle?.[0] || '?'}
           </div>
-          <div>
-            <p className="font-semibold text-lg group-hover:text-blue-500 transition-colors">
+          <div className="min-w-0 flex-1">
+            <p className="font-semibold text-base sm:text-lg group-hover:text-blue-500 transition-colors truncate">
               {c.caseTitle}
             </p>
             <div className="flex items-center gap-2 text-sm opacity-70">
-              <FaUser className="text-xs" />
-              <span>{c.clientName || "Unknown Client"}</span>
+              <FaUser className="text-xs flex-shrink-0" />
+              <span className="truncate">{c.clientName || "Unknown Client"}</span>
             </div>
           </div>
         </div>
-        <div className="flex items-center gap-3">
-          <span className={`text-xs px-4 py-2 rounded-full font-medium transition-all duration-300 ${
+        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+          <span className={`text-xs px-2 sm:px-4 py-1 sm:py-2 rounded-full font-medium transition-all duration-300 ${
             c.caseStatus === 'Active' 
               ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300'
               : c.caseStatus === 'Pending'
@@ -564,7 +680,7 @@ function CaseCard({ case: c, darkMode, index }) {
           }`}>
             {c.caseStatus}
           </span>
-          <FaChevronRight className={`transition-all duration-300 ${
+          <FaChevronRight className={`transition-all duration-300 text-sm ${
             isHovered ? 'translate-x-2 opacity-100' : 'opacity-50'
           }`} />
         </div>
@@ -575,16 +691,16 @@ function CaseCard({ case: c, darkMode, index }) {
 
 function ActivityItem({ text, darkMode }) {
   return (
-    <div className={`flex items-center gap-4 p-4 rounded-xl transition-all duration-300 hover:scale-102 ${
+    <div className={`flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl transition-all duration-300 hover:scale-102 ${
       darkMode ? 'hover:bg-gray-700/30' : 'hover:bg-gray-100/50'
-    }`}>
-      <div className={`p-2 rounded-full ${
+    } cursor-pointer active:scale-98`}>
+      <div className={`p-2 rounded-full flex-shrink-0 ${
         darkMode ? 'bg-gray-700' : 'bg-gray-100'
       }`}>
-        <FaClock className="text-blue-500" />
+        <FaClock className="text-blue-500 text-sm" />
       </div>
-      <span className="flex-1">{text}</span>
-      <span className="text-xs opacity-50">just now</span>
+      <span className="flex-1 text-sm sm:text-base truncate">{text}</span>
+      <span className="text-xs opacity-50 flex-shrink-0">just now</span>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import  { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { 
   Search, 
   Filter, 
@@ -19,7 +19,10 @@ import {
   BookOpen,
   Edit3,
   Trash2,
-  Plus,Briefcase
+  Plus,
+  Briefcase,
+  Menu,
+  ChevronUp
 } from "lucide-react";
 
 const Cases = () => {
@@ -33,6 +36,7 @@ const Cases = () => {
   const [loading, setLoading] = useState(true);
   const [hoveredCase, setHoveredCase] = useState(null);
   const [deleteConfirm, setDeleteConfirm] = useState(null);
+  const [showFilters, setShowFilters] = useState(false);
 
   const [editingCase, setEditingCase] = useState(null);
   const [showEditModal, setShowEditModal] = useState(false);
@@ -149,13 +153,13 @@ const Cases = () => {
     };
 
     return (
-      <div className="fixed inset-0 bg-black/50 dark:bg-black/70 flex items-center justify-center z-50">
+      <div className="fixed inset-0 bg-black/50 dark:bg-black/70 flex items-center justify-center z-50 p-4">
         <form
           onSubmit={handleSubmit}
-          className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-xl w-96 space-y-4 border border-gray-200 dark:border-gray-700"
+          className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-2xl shadow-xl w-full max-w-md space-y-4 border border-gray-200 dark:border-gray-700"
         >
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white">Update Hearing & Status</h2>
-          <p className="text-gray-600 dark:text-gray-400">Case: {caseData?.subject}</p>
+          <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">Update Hearing & Status</h2>
+          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 truncate">Case: {caseData?.subject}</p>
 
           <div>
             <label className="block text-sm font-medium mb-1 text-gray-900 dark:text-white">Next Hearing Date</label>
@@ -163,7 +167,7 @@ const Cases = () => {
               type="date"
               value={hearingDate}
               onChange={(e) => setHearingDate(e.target.value)}
-              className="w-full p-2 border rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+              className="w-full p-3 border rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
             />
           </div>
 
@@ -172,7 +176,7 @@ const Cases = () => {
             <select
               value={caseStatus}
               onChange={(e) => setCaseStatus(e.target.value)}
-              className="w-full p-2 border rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+              className="w-full p-3 border rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
             >
               <option value="Draft">Draft</option>
               <option value="Submitted">Submitted</option>
@@ -182,17 +186,17 @@ const Cases = () => {
             </select>
           </div>
 
-          <div className="flex justify-end gap-2">
+          <div className="flex flex-col sm:flex-row justify-end gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-gray-300 dark:bg-gray-600 text-gray-900 dark:text-white rounded hover:bg-gray-400 dark:hover:bg-gray-500 transition-colors"
+              className="w-full sm:w-auto px-4 py-2 bg-gray-300 dark:bg-gray-600 text-gray-900 dark:text-white rounded-lg hover:bg-gray-400 dark:hover:bg-gray-500 transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 bg-blue-600 dark:bg-blue-700 text-white rounded hover:bg-blue-700 dark:hover:bg-blue-600 transition-colors"
+              className="w-full sm:w-auto px-4 py-2 bg-blue-600 dark:bg-blue-700 text-white rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 transition-colors"
             >
               Update
             </button>
@@ -253,12 +257,12 @@ const Cases = () => {
     };
 
     return (
-      <div className="fixed inset-0 bg-black/50 dark:bg-black/70 flex items-center justify-center z-50">
+      <div className="fixed inset-0 bg-black/50 dark:bg-black/70 flex items-center justify-center z-50 p-4">
         <form
           onSubmit={handleSubmit}
-          className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-xl w-96 max-h-[90vh] overflow-y-auto space-y-4 border border-gray-200 dark:border-gray-700"
+          className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-2xl shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto space-y-4 border border-gray-200 dark:border-gray-700"
         >
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white">Edit Case</h2>
+          <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white sticky top-0 bg-white dark:bg-gray-800 pb-2">Edit Case</h2>
 
           <input
             type="text"
@@ -266,7 +270,7 @@ const Cases = () => {
             placeholder="Subject"
             value={formData.subject || ""}
             onChange={handleChange}
-            className="w-full p-2 border rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+            className="w-full p-3 border rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
           />
 
           <textarea
@@ -274,7 +278,8 @@ const Cases = () => {
             placeholder="Description"
             value={formData.description || ""}
             onChange={handleChange}
-            className="w-full p-2 border rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+            rows="3"
+            className="w-full p-3 border rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
           />
 
           <input
@@ -283,7 +288,7 @@ const Cases = () => {
             placeholder="District"
             value={formData.district || ""}
             onChange={handleChange}
-            className="w-full p-2 border rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+            className="w-full p-3 border rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
           />
 
           <input
@@ -292,7 +297,7 @@ const Cases = () => {
             placeholder="Taluk"
             value={formData.taluk || ""}
             onChange={handleChange}
-            className="w-full p-2 border rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+            className="w-full p-3 border rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
           />
 
           <input
@@ -301,14 +306,14 @@ const Cases = () => {
             placeholder="Court"
             value={formData.court || ""}
             onChange={handleChange}
-            className="w-full p-2 border rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+            className="w-full p-3 border rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
           />
 
           <select
             name="caseType"
             value={formData.caseType || ""}
             onChange={handleChange}
-            className="w-full p-2 border rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+            className="w-full p-3 border rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
           >
             <option value="">Select Case Type</option>
             <option value="Civil">Civil</option>
@@ -323,7 +328,7 @@ const Cases = () => {
             name="caseStatus"
             value={formData.caseStatus || ""}
             onChange={handleChange}
-            className="w-full p-2 border rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+            className="w-full p-3 border rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
           >
             <option value="">Select Status</option>
             <option value="Draft">Draft</option>
@@ -335,73 +340,76 @@ const Cases = () => {
 
           {/* Client Details Section */}
           <div className="border-t pt-4 border-gray-200 dark:border-gray-700">
-            <h3 className="font-semibold mb-2 text-gray-900 dark:text-white">Client Details</h3>
+            <h3 className="font-semibold mb-3 text-gray-900 dark:text-white">Client Details</h3>
             
-            <input
-              type="text"
-              name="clientDetails.clientName"
-              placeholder="Client Name"
-              value={formData.clientDetails?.clientName || ""}
-              onChange={handleChange}
-              className="w-full p-2 border rounded mb-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
-            />
+            <div className="space-y-3">
+              <input
+                type="text"
+                name="clientDetails.clientName"
+                placeholder="Client Name"
+                value={formData.clientDetails?.clientName || ""}
+                onChange={handleChange}
+                className="w-full p-3 border rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+              />
 
-            <input
-              type="text"
-              name="clientDetails.phone"
-              placeholder="Phone Number"
-              value={formData.clientDetails?.phone || ""}
-              onChange={handleChange}
-              className="w-full p-2 border rounded mb-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
-            />
+              <input
+                type="text"
+                name="clientDetails.phone"
+                placeholder="Phone Number"
+                value={formData.clientDetails?.phone || ""}
+                onChange={handleChange}
+                className="w-full p-3 border rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+              />
 
-            <input
-              type="text"
-              name="clientDetails.idProofType"
-              placeholder="ID Proof Type (e.g., Aadhar, PAN)"
-              value={formData.clientDetails?.idProofType || ""}
-              onChange={handleChange}
-              className="w-full p-2 border rounded mb-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
-            />
+              <input
+                type="text"
+                name="clientDetails.idProofType"
+                placeholder="ID Proof Type (e.g., Aadhar, PAN)"
+                value={formData.clientDetails?.idProofType || ""}
+                onChange={handleChange}
+                className="w-full p-3 border rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+              />
 
-            <input
-              type="text"
-              name="clientDetails.idProofNumber"
-              placeholder="ID Proof Number"
-              value={formData.clientDetails?.idProofNumber || ""}
-              onChange={handleChange}
-              className="w-full p-2 border rounded mb-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
-            />
+              <input
+                type="text"
+                name="clientDetails.idProofNumber"
+                placeholder="ID Proof Number"
+                value={formData.clientDetails?.idProofNumber || ""}
+                onChange={handleChange}
+                className="w-full p-3 border rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+              />
 
-            <textarea
-              name="clientDetails.address"
-              placeholder="Address"
-              value={formData.clientDetails?.address || ""}
-              onChange={handleChange}
-              className="w-full p-2 border rounded mb-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
-            />
+              <textarea
+                name="clientDetails.address"
+                placeholder="Address"
+                value={formData.clientDetails?.address || ""}
+                onChange={handleChange}
+                rows="2"
+                className="w-full p-3 border rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+              />
 
-            <input
-              type="date"
-              name="clientDetails.hearingDate"
-              placeholder="Hearing Date"
-              value={formData.clientDetails?.hearingDate ? new Date(formData.clientDetails.hearingDate).toISOString().split('T')[0] : ""}
-              onChange={handleChange}
-              className="w-full p-2 border rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
-            />
+              <input
+                type="date"
+                name="clientDetails.hearingDate"
+                placeholder="Hearing Date"
+                value={formData.clientDetails?.hearingDate ? new Date(formData.clientDetails.hearingDate).toISOString().split('T')[0] : ""}
+                onChange={handleChange}
+                className="w-full p-3 border rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+              />
+            </div>
           </div>
 
-          <div className="flex justify-end gap-2">
+          <div className="flex flex-col sm:flex-row justify-end gap-2 pt-4 border-t border-gray-200 dark:border-gray-700 sticky bottom-0 bg-white dark:bg-gray-800">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-gray-300 dark:bg-gray-600 text-gray-900 dark:text-white rounded hover:bg-gray-400 dark:hover:bg-gray-500 transition-colors"
+              className="w-full sm:w-auto px-4 py-2 bg-gray-300 dark:bg-gray-600 text-gray-900 dark:text-white rounded-lg hover:bg-gray-400 dark:hover:bg-gray-500 transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 bg-blue-600 dark:bg-blue-700 text-white rounded hover:bg-blue-700 dark:hover:bg-blue-600 transition-colors"
+              className="w-full sm:w-auto px-4 py-2 bg-blue-600 dark:bg-blue-700 text-white rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 transition-colors"
             >
               Save
             </button>
@@ -518,40 +526,50 @@ const Cases = () => {
       </div>
 
       {/* Header */}
-      <div className="relative z-10 p-8">
-        <div className="flex justify-between items-center mb-8">
+      <div className="relative z-10 p-4 sm:p-6 lg:p-8">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 sm:mb-8 gap-4">
           <div>
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 bg-clip-text text-transparent mb-2">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 bg-clip-text text-transparent mb-2">
               Case Management
             </h1>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">
               Manage and track all your legal cases
             </p>
           </div>
         </div>
 
         {/* Search and Filters */}
-        <div className="rounded-3xl p-6 mb-8 backdrop-blur-lg border shadow-xl bg-white/70 dark:bg-gray-800/70 border-gray-200 dark:border-gray-700">
+        <div className="rounded-2xl sm:rounded-3xl p-4 sm:p-6 mb-6 sm:mb-8 backdrop-blur-lg border shadow-xl bg-white/70 dark:bg-gray-800/70 border-gray-200 dark:border-gray-700">
           {/* Search Bar */}
-          <div className="relative mb-6">
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 w-5 h-5" />
+          <div className="relative mb-4 sm:mb-6">
+            <Search className="absolute left-3 sm:left-4 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 w-4 h-4 sm:w-5 sm:h-5" />
             <input
               type="text"
-              placeholder="Search by case number, subject, client name, court, district, or case type..."
+              placeholder="Search cases..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-12 pr-4 py-4 rounded-2xl border transition-all duration-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
+              className="w-full pl-10 sm:pl-12 pr-4 py-3 sm:py-4 rounded-xl sm:rounded-2xl border transition-all duration-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-sm sm:text-base"
             />
           </div>
 
-          {/* Filters and View Toggle */}
-          <div className="flex flex-wrap gap-4 items-center justify-between">
-            <div className="flex gap-4 items-center flex-wrap">
+          {/* Mobile Filter Toggle */}
+          <div className="flex flex-col sm:flex-row gap-4 items-center justify-between">
+            <button
+              onClick={() => setShowFilters(!showFilters)}
+              className="sm:hidden flex items-center gap-2 px-4 py-2 rounded-xl border bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white w-full justify-center"
+            >
+              <Filter className="w-4 h-4" />
+              <span>Filters</span>
+              {showFilters ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            </button>
+
+            {/* Filters - Hidden on mobile by default */}
+            <div className={`${showFilters ? 'flex' : 'hidden'} sm:flex flex-col sm:flex-row gap-3 sm:gap-4 items-center flex-wrap w-full sm:w-auto`}>
               {/* Status Filter */}
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-4 py-2 rounded-xl border transition-all duration-300 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white"
+                className="w-full sm:w-auto px-3 sm:px-4 py-2 rounded-lg sm:rounded-xl border transition-all duration-300 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white text-sm"
               >
                 <option value="all">All Status</option>
                 <option value="Draft">Draft</option>
@@ -565,7 +583,7 @@ const Cases = () => {
               <select
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value)}
-                className="px-4 py-2 rounded-xl border transition-all duration-300 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white"
+                className="w-full sm:w-auto px-3 sm:px-4 py-2 rounded-lg sm:rounded-xl border transition-all duration-300 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white text-sm"
               >
                 <option value="all">All Types</option>
                 <option value="Civil">Civil</option>
@@ -580,7 +598,7 @@ const Cases = () => {
               <select
                 value={courtFilter}
                 onChange={(e) => setCourtFilter(e.target.value)}
-                className="px-4 py-2 rounded-xl border transition-all duration-300 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white"
+                className="w-full sm:w-auto px-3 sm:px-4 py-2 rounded-lg sm:rounded-xl border transition-all duration-300 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white text-sm"
               >
                 <option value="all">All Courts</option>
                 {uniqueCourts.map(court => (
@@ -589,54 +607,54 @@ const Cases = () => {
               </select>
             </div>
 
-                   {/* View Mode Toggle */}
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-medium text-gray-900 dark:text-white">View:</span>
-                <div className="flex rounded-xl border border-gray-300 dark:border-gray-600">
-                  <button
-                    onClick={() => setViewMode("grid")}
-                    className={`p-2 rounded-l-xl transition-all duration-300 ${
-                      viewMode === "grid"
-                        ? "bg-blue-500 text-white"
-                        : "text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
-                    }`}
-                  >
-                    <Grid className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => setViewMode("list")}
-                    className={`p-2 rounded-r-xl transition-all duration-300 ${
-                      viewMode === "list"
-                        ? "bg-blue-500 text-white"
-                        : "text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
-                    }`}
-                  >
-                    <List className="w-4 h-4" />
-                  </button>
-                </div>
+            {/* View Mode Toggle */}
+            <div className="flex items-center gap-2 w-full sm:w-auto justify-center sm:justify-end">
+              <span className="text-xs sm:text-sm font-medium text-gray-900 dark:text-white">View:</span>
+              <div className="flex rounded-lg sm:rounded-xl border border-gray-300 dark:border-gray-600">
+                <button
+                  onClick={() => setViewMode("grid")}
+                  className={`p-2 rounded-l-lg sm:rounded-l-xl transition-all duration-300 ${
+                    viewMode === "grid"
+                      ? "bg-blue-500 text-white"
+                      : "text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  }`}
+                >
+                  <Grid className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => setViewMode("list")}
+                  className={`p-2 rounded-r-lg sm:rounded-r-xl transition-all duration-300 ${
+                    viewMode === "list"
+                      ? "bg-blue-500 text-white"
+                      : "text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  }`}
+                >
+                  <List className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
         {/* Results Summary */}
-        <div className="mb-6">
-          <p className="text-gray-600 dark:text-gray-400">
+        <div className="mb-4 sm:mb-6">
+          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">
             Showing <span className="font-semibold text-blue-600 dark:text-blue-400">{filteredCases.length}</span> of <span className="font-semibold">{cases.length}</span> cases
           </p>
         </div>
 
         {/* Loading State */}
         {loading ? (
-          <div className="flex items-center justify-center py-20">
-            <div className="animate-spin rounded-full h-16 w-16 border-4 border-blue-500 border-t-transparent"></div>
-            <p className="ml-4 text-xl animate-pulse">Loading cases...</p>
+          <div className="flex items-center justify-center py-16 sm:py-20">
+            <div className="animate-spin rounded-full h-12 w-12 sm:h-16 sm:w-16 border-4 border-blue-500 border-t-transparent"></div>
+            <p className="ml-4 text-lg sm:text-xl animate-pulse">Loading cases...</p>
           </div>
         ) : (
           /* Case Display */
           <div className={`${
             viewMode === "grid" 
-              ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" 
-              : "space-y-4"
+              ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8" 
+              : "space-y-3 sm:space-y-4"
           }`}>
             {filteredCases.map((caseData, index) => (
               <CaseCard
@@ -662,10 +680,10 @@ const Cases = () => {
 
         {/* Empty State */}
         {!loading && filteredCases.length === 0 && (
-          <div className="text-center py-20">
-            <div className="text-8xl mb-6 opacity-50">⚖️</div>
-            <h3 className="text-2xl font-semibold mb-4">No cases found</h3>
-            <p className="text-gray-600 dark:text-gray-400 mb-6">
+          <div className="text-center py-16 sm:py-20">
+            <div className="text-6xl sm:text-8xl mb-4 sm:mb-6 opacity-50">⚖️</div>
+            <h3 className="text-xl sm:text-2xl font-semibold mb-4">No cases found</h3>
+            <p className="text-gray-600 dark:text-gray-400 mb-6 px-4">
               Try adjusting your search or filter criteria
             </p>
           </div>
@@ -744,57 +762,56 @@ function CaseCard({
   const daysActive = calculateDays(caseDate, new Date());
   const hearingStatus = getHearingStatus(caseData.clientDetails?.hearingDate);
 
-// CASE CARD COMPONENT
-
+// LIST MODE - Mobile Optimized
 if (viewMode === "list") {
   return (
     <div
       onMouseEnter={() => setHoveredCase(index)}
       onMouseLeave={() => setHoveredCase(null)}
       onClick={onSelect}
-      className={`p-6 rounded-2xl backdrop-blur-lg border transition-all duration-300 cursor-pointer bg-white/70 dark:bg-gray-800/70 border-gray-200 dark:border-gray-700 hover:bg-white/90 dark:hover:bg-gray-800/90 ${
-        isHovered ? "transform scale-102 shadow-xl" : "hover:shadow-lg"
+      className={`p-3 sm:p-6 rounded-xl sm:rounded-2xl backdrop-blur-lg border transition-all duration-300 cursor-pointer bg-white/70 dark:bg-gray-800/70 border-gray-200 dark:border-gray-700 hover:bg-white/90 dark:hover:bg-gray-800/90 ${
+        isHovered ? "transform sm:scale-102 shadow-xl" : "hover:shadow-lg"
       }`}
       style={{ animationDelay: `${index * 0.05}s` }}
     >
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-6">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-6">
+        <div className="flex items-start sm:items-center gap-3 sm:gap-6 w-full sm:w-auto">
           <div
-            className={`p-3 rounded-2xl ${getStatusColor(caseStatus)
+            className={`p-2 sm:p-3 rounded-xl sm:rounded-2xl flex-shrink-0 ${getStatusColor(caseStatus)
               .replace("text-", "bg-")
               .replace("bg-", "bg-opacity-20 text-")}`}
           >
             {getTypeIcon(caseType)}
           </div>
-          <div>
-            {/* ✅ Client name as title */}
-            <div className="flex items-center gap-3 mb-1">
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-white">{clientName}</h3>
-              <span className="text-sm bg-gray-500/20 dark:bg-gray-600/30 px-2 py-1 rounded-lg font-mono text-gray-700 dark:text-gray-300">
+          <div className="flex-1 min-w-0">
+            {/* Client name as title */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-1 sm:mb-1">
+              <h3 className="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white truncate">{clientName}</h3>
+              <span className="text-xs sm:text-sm bg-gray-500/20 dark:bg-gray-600/30 px-2 py-1 rounded-lg font-mono text-gray-700 dark:text-gray-300 self-start">
                 {caseNumber}
               </span>
             </div>
 
-            {/* ✅ Case title moved here */}
-            <div className="flex items-center gap-4 text-sm opacity-70 text-gray-600 dark:text-gray-400">
+            {/* Case details - Mobile stacked, Desktop inline */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm opacity-70 text-gray-600 dark:text-gray-400">
               <span className="flex items-center gap-1">
-                <Briefcase className="w-4 h-4" />
-                {title}
+                <Briefcase className="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
+                <span className="truncate">{title}</span>
               </span>
               <span className="flex items-center gap-1">
-                <Building className="w-4 h-4" />
-                {courtName}
+                <Building className="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
+                <span className="truncate">{courtName}</span>
               </span>
               <span className="flex items-center gap-1">
-                <MapPin className="w-4 h-4" />
-                {district} - {taluk}
+                <MapPin className="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
+                <span className="truncate">{district} - {taluk}</span>
               </span>
               <span className="flex items-center gap-1">
-                <Calendar className="w-4 h-4" />
-                {new Date(caseDate).toLocaleDateString()}
+                <Calendar className="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
+                <span>{new Date(caseDate).toLocaleDateString()}</span>
               </span>
 
-              {/* ✅ Next Hearing Date */}
+              {/* Next Hearing Date */}
               {caseData.clientDetails?.hearingDate && (
                 <span
                   className={`flex items-center gap-1 ${
@@ -803,62 +820,61 @@ if (viewMode === "list") {
                       : "text-green-600 dark:text-green-400"
                   }`}
                 >
-                  <Clock className="w-4 h-4" />
-                  Next:{" "}
-                  {new Date(
-                    caseData.clientDetails.hearingDate
-                  ).toLocaleDateString()}
+                  <Clock className="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
+                  <span className="text-xs sm:text-sm">
+                    Next: {new Date(caseData.clientDetails.hearingDate).toLocaleDateString()}
+                  </span>
                 </span>
               )}
             </div>
           </div>
         </div>
 
-        {/* ✅ Actions */}
-        <div className="flex items-center gap-4">
+        {/* Actions - Mobile: Full width row, Desktop: Inline */}
+        <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-4 w-full sm:w-auto">
           <span
-            className={`px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(
+            className={`px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-medium ${getStatusColor(
               caseStatus
             )}`}
           >
             {caseStatus}
           </span>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             <button
               onClick={(e) => onUpdateHearing(caseData, e)}
-              className={`p-2 rounded-lg transition-all duration-300 text-green-600 dark:text-green-400 hover:bg-green-100 dark:hover:bg-green-900 ${
-                isHovered ? "opacity-100" : "opacity-60"
+              className={`p-1.5 sm:p-2 rounded-lg transition-all duration-300 text-green-600 dark:text-green-400 hover:bg-green-100 dark:hover:bg-green-900 ${
+                isHovered || window.innerWidth < 640 ? "opacity-100" : "opacity-60"
               }`}
               title="Update hearing date"
             >
-              <Calendar className="w-4 h-4" />
+              <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
             </button>
             <button
               onClick={(e) => onEdit(caseData, e)}
-              className={`p-2 rounded-lg transition-all duration-300 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900 ${
-                isHovered ? "opacity-100" : "opacity-60"
+              className={`p-1.5 sm:p-2 rounded-lg transition-all duration-300 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900 ${
+                isHovered || window.innerWidth < 640 ? "opacity-100" : "opacity-60"
               }`}
               title="Edit case"
             >
-              <Edit3 className="w-4 h-4" />
+              <Edit3 className="w-3 h-3 sm:w-4 sm:h-4" />
             </button>
             <button
               onClick={(e) => onDelete(caseData._id, e)}
-              className={`p-2 rounded-lg transition-all duration-300 ${
+              className={`p-1.5 sm:p-2 rounded-lg transition-all duration-300 ${
                 deleteConfirm === caseData._id
                   ? "bg-red-500 text-white"
                   : "text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900"
-              } ${isHovered ? "opacity-100" : "opacity-60"}`}
+              } ${isHovered || window.innerWidth < 640 ? "opacity-100" : "opacity-60"}`}
               title={
                 deleteConfirm === caseData._id
                   ? "Click again to confirm delete"
                   : "Delete case"
               }
             >
-              <Trash2 className="w-4 h-4" />
+              <Trash2 className="w-3 h-3 sm:w-4 sm:h-4" />
             </button>
             <Eye
-              className={`w-5 h-5 transition-all duration-300 text-gray-600 dark:text-gray-400 ${
+              className={`w-4 h-4 sm:w-5 sm:h-5 transition-all duration-300 text-gray-600 dark:text-gray-400 ${
                 isHovered ? "opacity-100 transform translate-x-2" : "opacity-50"
               }`}
             />
@@ -869,59 +885,59 @@ if (viewMode === "list") {
   );
 }
 
-// ✅ GRID MODE
+// GRID MODE - Mobile Optimized
 return (
   <div
     onMouseEnter={() => setHoveredCase(index)}
     onMouseLeave={() => setHoveredCase(null)}
     onClick={onSelect}
-    className={`p-6 rounded-3xl backdrop-blur-lg border transition-all duration-500 cursor-pointer group bg-white/70 dark:bg-gray-800/70 border-gray-200 dark:border-gray-700 hover:bg-white/90 dark:hover:bg-gray-800/90 ${
+    className={`p-4 sm:p-6 rounded-2xl sm:rounded-3xl backdrop-blur-lg border transition-all duration-500 cursor-pointer group bg-white/70 dark:bg-gray-800/70 border-gray-200 dark:border-gray-700 hover:bg-white/90 dark:hover:bg-gray-800/90 ${
       isHovered
-        ? "transform scale-105 -translate-y-2 shadow-2xl"
+        ? "transform sm:scale-105 sm:-translate-y-2 shadow-2xl"
         : "hover:shadow-xl"
     }`}
     style={{ animationDelay: `${index * 0.1}s` }}
   >
-    <div className="flex items-start justify-between mb-4">
+    <div className="flex items-start justify-between mb-3 sm:mb-4">
       <div
-        className={`p-3 rounded-2xl ${getStatusColor(caseStatus)
+        className={`p-2 sm:p-3 rounded-xl sm:rounded-2xl ${getStatusColor(caseStatus)
           .replace("text-", "bg-")
           .replace("bg-", "bg-opacity-20 text-")} group-hover:scale-110 transition-transform`}
       >
         {getTypeIcon(caseType)}
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2">
         <span
-          className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(
+          className={`px-2 sm:px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(
             caseStatus
           )}`}
         >
           {caseStatus}
         </span>
 
-        {/* ✅ Actions */}
+        {/* Actions - Always visible on mobile, hover on desktop */}
         <div
           className={`flex items-center gap-1 transition-all duration-300 ${
-            isHovered ? "opacity-100" : "opacity-0"
+            isHovered || window.innerWidth < 640 ? "opacity-100" : "opacity-0"
           }`}
         >
           <button
             onClick={(e) => onUpdateHearing(caseData, e)}
-            className="p-2 rounded-lg transition-all duration-300 text-green-600 dark:text-green-400 hover:bg-green-100 dark:hover:bg-green-900"
+            className="p-1.5 sm:p-2 rounded-lg transition-all duration-300 text-green-600 dark:text-green-400 hover:bg-green-100 dark:hover:bg-green-900"
             title="Update hearing date"
           >
-            <Calendar className="w-4 h-4" />
+            <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
           </button>
           <button
             onClick={(e) => onEdit(caseData, e)}
-            className="p-2 rounded-lg transition-all duration-300 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900"
+            className="p-1.5 sm:p-2 rounded-lg transition-all duration-300 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900"
             title="Edit case"
           >
-            <Edit3 className="w-4 h-4" />
+            <Edit3 className="w-3 h-3 sm:w-4 sm:h-4" />
           </button>
           <button
             onClick={(e) => onDelete(caseData._id, e)}
-            className={`p-2 rounded-lg transition-all duration-300 ${
+            className={`p-1.5 sm:p-2 rounded-lg transition-all duration-300 ${
               deleteConfirm === caseData._id
                 ? "bg-red-500 text-white"
                 : "text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900"
@@ -932,57 +948,57 @@ return (
                 : "Delete case"
             }
           >
-            <Trash2 className="w-4 h-4" />
+            <Trash2 className="w-3 h-3 sm:w-4 sm:h-4" />
           </button>
         </div>
       </div>
     </div>
 
-    {/* ✅ Client name as primary title */}
+    {/* Client name as primary title */}
     <div className="mb-3">
-      <h3 className="text-xl font-bold mb-2 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors text-gray-900 dark:text-white">
+      <h3 className="text-lg sm:text-xl font-bold mb-2 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors text-gray-900 dark:text-white line-clamp-1">
         {clientName}
       </h3>
-      <span className="text-sm bg-gray-500/20 dark:bg-gray-600/30 px-2 py-1 rounded-lg font-mono text-gray-700 dark:text-gray-300">
+      <span className="text-xs sm:text-sm bg-gray-500/20 dark:bg-gray-600/30 px-2 py-1 rounded-lg font-mono text-gray-700 dark:text-gray-300">
         {caseNumber}
       </span>
     </div>
 
-    {/* ✅ Case title shown in details */}
+    {/* Case title shown in details */}
     <p className="text-sm opacity-70 mb-4 line-clamp-2 text-gray-600 dark:text-gray-400">{title}</p>
 
     <div className="space-y-2 text-sm">
       <div className="flex items-center gap-2">
-        <Building className="w-4 h-4 text-green-500 dark:text-green-400" />
+        <Building className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 dark:text-green-400 flex-shrink-0" />
         <span className="font-medium text-gray-900 dark:text-white">Court:</span>
-        <span className="opacity-70 text-gray-600 dark:text-gray-400">{courtName}</span>
+        <span className="opacity-70 text-gray-600 dark:text-gray-400 truncate">{courtName}</span>
       </div>
       <div className="flex items-center gap-2">
-        <MapPin className="w-4 h-4 text-purple-500 dark:text-purple-400" />
+        <MapPin className="w-3 h-3 sm:w-4 sm:h-4 text-purple-500 dark:text-purple-400 flex-shrink-0" />
         <span className="font-medium text-gray-900 dark:text-white">Location:</span>
-        <span className="opacity-70 text-gray-600 dark:text-gray-400">
+        <span className="opacity-70 text-gray-600 dark:text-gray-400 truncate">
           {district} - {taluk}
         </span>
       </div>
       <div className="flex items-center gap-2">
-        <Calendar className="w-4 h-4 text-orange-500 dark:text-orange-400" />
+        <Calendar className="w-3 h-3 sm:w-4 sm:h-4 text-orange-500 dark:text-orange-400 flex-shrink-0" />
         <span className="font-medium text-gray-900 dark:text-white">Filed:</span>
         <span className="opacity-70 text-gray-600 dark:text-gray-400">
           {new Date(caseDate).toLocaleDateString()}
         </span>
       </div>
 
-      {/* ✅ Next Hearing Date */}
+      {/* Next Hearing Date */}
       {caseData.clientDetails?.hearingDate && (
         <div className="flex items-center gap-2">
           <Clock
-            className={`w-4 h-4 ${
+            className={`w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0 ${
               hearingStatus.isOverdue ? "text-red-500 dark:text-red-400" : "text-green-500 dark:text-green-400"
             }`}
           />
           <span className="font-medium text-gray-900 dark:text-white">Next Hearing:</span>
           <span
-            className={`opacity-70 ${
+            className={`opacity-70 text-xs sm:text-sm ${
               hearingStatus.isOverdue ? "text-red-600 dark:text-red-400 font-medium" : "text-gray-600 dark:text-gray-400"
             }`}
           >
@@ -992,10 +1008,10 @@ return (
       )}
     </div>
 
-    <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700 flex items-center justify-between">
-      <div className="flex items-center gap-4 text-sm opacity-70 text-gray-600 dark:text-gray-400">
+    <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm opacity-70 text-gray-600 dark:text-gray-400">
         <div className="flex items-center gap-1">
-          <Clock className="w-4 h-4" />
+          <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
           <span>{daysActive} days active</span>
         </div>
         {caseData.clientDetails?.hearingDate && (
@@ -1006,13 +1022,13 @@ return (
                 : "text-green-600 dark:text-green-400"
             }`}
           >
-            <Calendar className="w-4 h-4" />
+            <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
             <span>{hearingStatus.message}</span>
           </div>
         )}
       </div>
       <Eye
-        className={`w-5 h-5 transition-all duration-300 text-gray-600 dark:text-gray-400 ${
+        className={`w-4 h-4 sm:w-5 sm:h-5 transition-all duration-300 text-gray-600 dark:text-gray-400 self-end ${
           isHovered ? "opacity-100 transform translate-x-2" : "opacity-50"
         }`}
       />
@@ -1023,64 +1039,64 @@ return (
 
 }
 
-// Case Modal Component
+// Case Modal Component - Mobile Optimized
 function CaseModal({ case: selectedCase, onClose, getStatusColor, getTypeIcon, getHearingStatus, calculateDays }) {
   const daysActive = calculateDays(selectedCase.filedDate || selectedCase.createdAt, new Date());
   const hearingStatus = getHearingStatus(selectedCase.clientDetails?.hearingDate);
 
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm z-50 p-4">
-      <div className="rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700">
+      <div className="rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto relative bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-full bg-red-500/20 text-red-500 hover:bg-red-500/30 transition-colors z-10"
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 p-2 rounded-full bg-red-500/20 text-red-500 hover:bg-red-500/30 transition-colors z-10"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
 
         {/* Header */}
-        <div className="p-8 border-b border-gray-200 dark:border-gray-700">
-          <div className="flex items-start gap-4">
-            <div className={`p-4 rounded-2xl ${getStatusColor(selectedCase.caseStatus).replace('text-', 'bg-').replace('bg-', 'bg-opacity-20 text-')}`}>
+        <div className="p-4 sm:p-8 border-b border-gray-200 dark:border-gray-700">
+          <div className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
+            <div className={`p-3 sm:p-4 rounded-xl sm:rounded-2xl ${getStatusColor(selectedCase.caseStatus).replace('text-', 'bg-').replace('bg-', 'bg-opacity-20 text-')}`}>
               {getTypeIcon(selectedCase.caseType)}
             </div>
-            <div className="flex-1">
-              <h2 className="text-3xl font-bold mb-2 text-gray-900 dark:text-white">{selectedCase.clientDetails?.clientName || 'Unknown Client'}</h2>
-              <div className="flex items-center gap-4 mb-3">
-                <span className={`px-4 py-2 rounded-full text-sm font-medium ${getStatusColor(selectedCase.caseStatus)}`}>
+            <div className="flex-1 min-w-0">
+              <h2 className="text-xl sm:text-3xl font-bold mb-2 text-gray-900 dark:text-white">{selectedCase.clientDetails?.clientName || 'Unknown Client'}</h2>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-3">
+                <span className={`px-3 sm:px-4 py-1 sm:py-2 rounded-full text-sm font-medium self-start ${getStatusColor(selectedCase.caseStatus)}`}>
                   {selectedCase.caseStatus}
                 </span>
                 <span className="text-sm opacity-70 text-gray-600 dark:text-gray-400">{selectedCase.caseType}</span>
-                <span className="text-sm bg-gray-500/20 dark:bg-gray-600/30 px-3 py-1 rounded-lg font-mono text-gray-700 dark:text-gray-300">
+                <span className="text-sm bg-gray-500/20 dark:bg-gray-600/30 px-3 py-1 rounded-lg font-mono text-gray-700 dark:text-gray-300 self-start">
                   {selectedCase.caseNumber}
                 </span>
               </div>
-              <p className="text-lg text-gray-600 dark:text-gray-400">{selectedCase.subject}</p>
+              <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400">{selectedCase.subject}</p>
             </div>
           </div>
         </div>
 
         {/* Content */}
-        <div className="p-8 space-y-8">
+        <div className="p-4 sm:p-8 space-y-6 sm:space-y-8">
           {/* Description */}
           {selectedCase.description && (
             <div>
               <h3 className="text-lg font-semibold mb-3 flex items-center gap-2 text-gray-900 dark:text-white">
-                <FileText className="w-5 h-5 text-blue-500 dark:text-blue-400" />
+                <FileText className="w-4 h-4 sm:w-5 sm:h-5 text-blue-500 dark:text-blue-400" />
                 Case Description
               </h3>
-              <p className="opacity-80 leading-relaxed text-gray-700 dark:text-gray-300">{selectedCase.description}</p>
+              <p className="opacity-80 leading-relaxed text-gray-700 dark:text-gray-300 text-sm sm:text-base">{selectedCase.description}</p>
             </div>
           )}
 
-          {/* Case Details Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Case Details Grid - Mobile: Single column, Desktop: Multi-column */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
             {/* Client Details */}
-            <div className="p-4 rounded-2xl bg-gray-50 dark:bg-gray-700">
+            <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-gray-50 dark:bg-gray-700">
               <div className="flex items-center gap-2 mb-2">
-                <User className="w-5 h-5 text-green-500 dark:text-green-400" />
-                <span className="font-semibold text-gray-900 dark:text-white">Client Details</span>
+                <User className="w-4 h-4 sm:w-5 sm:h-5 text-green-500 dark:text-green-400" />
+                <span className="font-semibold text-gray-900 dark:text-white text-sm sm:text-base">Client Details</span>
               </div>
               <div className="space-y-1 text-sm">
                 <p className="font-medium text-gray-900 dark:text-white">{selectedCase.clientDetails?.clientName}</p>
@@ -1093,10 +1109,10 @@ function CaseModal({ case: selectedCase, onClose, getStatusColor, getTypeIcon, g
             </div>
 
             {/* Court & Location */}
-            <div className="p-4 rounded-2xl bg-gray-50 dark:bg-gray-700">
+            <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-gray-50 dark:bg-gray-700">
               <div className="flex items-center gap-2 mb-2">
-                <Building className="w-5 h-5 text-purple-500 dark:text-purple-400" />
-                <span className="font-semibold text-gray-900 dark:text-white">Court & Location</span>
+                <Building className="w-4 h-4 sm:w-5 sm:h-5 text-purple-500 dark:text-purple-400" />
+                <span className="font-semibold text-gray-900 dark:text-white text-sm sm:text-base">Court & Location</span>
               </div>
               <div className="space-y-1 text-sm">
                 <p className="font-medium text-gray-900 dark:text-white">{selectedCase.court}</p>
@@ -1106,10 +1122,10 @@ function CaseModal({ case: selectedCase, onClose, getStatusColor, getTypeIcon, g
             </div>
 
             {/* Case Timeline */}
-            <div className="p-4 rounded-2xl bg-gray-50 dark:bg-gray-700">
+            <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-gray-50 dark:bg-gray-700 lg:col-span-2 xl:col-span-1">
               <div className="flex items-center gap-2 mb-2">
-                <Calendar className="w-5 h-5 text-orange-500 dark:text-orange-400" />
-                <span className="font-semibold text-gray-900 dark:text-white">Timeline</span>
+                <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-orange-500 dark:text-orange-400" />
+                <span className="font-semibold text-gray-900 dark:text-white text-sm sm:text-base">Timeline</span>
               </div>
               <div className="space-y-1 text-sm">
                 <p className="opacity-70 text-gray-600 dark:text-gray-400">
@@ -1127,15 +1143,15 @@ function CaseModal({ case: selectedCase, onClose, getStatusColor, getTypeIcon, g
             </div>
           </div>
 
-          {/* Additional Client Information */}
+          {/* Additional Client Information - Mobile: Single column */}
           {selectedCase.clientDetails && (
             <div>
               <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900 dark:text-white">
-                <User className="w-5 h-5 text-indigo-500 dark:text-indigo-400" />
+                <User className="w-4 h-4 sm:w-5 sm:h-5 text-indigo-500 dark:text-indigo-400" />
                 Complete Client Information
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl bg-gray-50 dark:bg-gray-700">
+                <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-gray-50 dark:bg-gray-700">
                   <p className="font-medium text-sm mb-2 text-gray-900 dark:text-white">Contact Information</p>
                   <div className="space-y-1 text-sm">
                     <p><span className="opacity-70 text-gray-600 dark:text-gray-400">Name:</span> <span className="text-gray-900 dark:text-white">{selectedCase.clientDetails.clientName}</span></p>
@@ -1143,7 +1159,7 @@ function CaseModal({ case: selectedCase, onClose, getStatusColor, getTypeIcon, g
                   </div>
                 </div>
                 
-                <div className="p-4 rounded-2xl bg-gray-50 dark:bg-gray-700">
+                <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-gray-50 dark:bg-gray-700">
                   <p className="font-medium text-sm mb-2 text-gray-900 dark:text-white">Identification</p>
                   <div className="space-y-1 text-sm">
                     <p><span className="opacity-70 text-gray-600 dark:text-gray-400">ID Type:</span> <span className="text-gray-900 dark:text-white">{selectedCase.clientDetails.idProofType}</span></p>
@@ -1152,7 +1168,7 @@ function CaseModal({ case: selectedCase, onClose, getStatusColor, getTypeIcon, g
                 </div>
 
                 {selectedCase.clientDetails.address && (
-                  <div className="p-4 rounded-2xl bg-gray-50 dark:bg-gray-700 md:col-span-2">
+                  <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-gray-50 dark:bg-gray-700 md:col-span-2">
                     <p className="font-medium text-sm mb-2 text-gray-900 dark:text-white">Address</p>
                     <p className="text-sm opacity-70 text-gray-600 dark:text-gray-400">{selectedCase.clientDetails.address}</p>
                   </div>
@@ -1161,30 +1177,30 @@ function CaseModal({ case: selectedCase, onClose, getStatusColor, getTypeIcon, g
             </div>
           )}
 
-          {/* Case Status Summary */}
-          <div className="p-6 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border border-blue-200 dark:border-blue-800">
+          {/* Case Status Summary - Mobile: Single column stats */}
+          <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border border-blue-200 dark:border-blue-800">
             <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900 dark:text-white">
-              <Clock className="w-5 h-5 text-blue-500 dark:text-blue-400" />
+              <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-blue-500 dark:text-blue-400" />
               Case Summary
             </h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-center">
               <div>
-                <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{daysActive}</p>
-                <p className="text-sm opacity-70 text-gray-600 dark:text-gray-400">Days Active</p>
+                <p className="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400">{daysActive}</p>
+                <p className="text-xs sm:text-sm opacity-70 text-gray-600 dark:text-gray-400">Days Active</p>
               </div>
               <div>
-                <p className="text-2xl font-bold text-green-600 dark:text-green-400">{selectedCase.caseStatus}</p>
-                <p className="text-sm opacity-70 text-gray-600 dark:text-gray-400">Current Status</p>
+                <p className="text-xl sm:text-2xl font-bold text-green-600 dark:text-green-400">{selectedCase.caseStatus}</p>
+                <p className="text-xs sm:text-sm opacity-70 text-gray-600 dark:text-gray-400">Current Status</p>
               </div>
               <div>
-                <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">{selectedCase.caseType}</p>
-                <p className="text-sm opacity-70 text-gray-600 dark:text-gray-400">Case Type</p>
+                <p className="text-xl sm:text-2xl font-bold text-purple-600 dark:text-purple-400">{selectedCase.caseType}</p>
+                <p className="text-xs sm:text-sm opacity-70 text-gray-600 dark:text-gray-400">Case Type</p>
               </div>
               <div>
-                <p className={`text-2xl font-bold ${hearingStatus.isOverdue ? 'text-red-600 dark:text-red-400' : 'text-orange-600 dark:text-orange-400'}`}>
+                <p className={`text-xl sm:text-2xl font-bold ${hearingStatus.isOverdue ? 'text-red-600 dark:text-red-400' : 'text-orange-600 dark:text-orange-400'}`}>
                   {hearingStatus.days}
                 </p>
-                <p className="text-sm opacity-70 text-gray-600 dark:text-gray-400">
+                <p className="text-xs sm:text-sm opacity-70 text-gray-600 dark:text-gray-400">
                   {hearingStatus.isOverdue ? 'Days Overdue' : 'Days to Hearing'}
                 </p>
               </div>

@@ -127,6 +127,8 @@ const App = () => {
       {/* Settings (public or protected as you prefer) */}
       <Route path="/settings" element={<SettingsPage />} />
       <Route path="/profile" element={<Profile />} />
+      
+    
 
       {/* Catch-all */}
       <Route path="*" element={<Navigate to="/" />} />
